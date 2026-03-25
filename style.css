@@ -626,39 +626,31 @@ h1 {
   height: 100%;
 }
 
-.produto-card.reveal:nth-child(1),
-.produto-card.reveal:nth-child(2),
-.produto-card.reveal:nth-child(3) {
+.produto-imagem-card {
   padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
 }
 
-.produto-imagem {
+.produto-imagem-full {
   width: 100%;
-  height: 240px;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   display: block;
   transition: all 0.4s ease;
+  padding: 16px;
 }
 
-.produto-overlay {
-  padding: 28px 22px;
-  background: linear-gradient(135deg, var(--azul-palido) 0%, var(--branco) 100%);
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  border-top: 3px solid var(--amarelo);
-  transition: all 0.4s ease;
+.produto-imagem-card:hover .produto-imagem-full {
+  transform: scale(1.05);
+  filter: brightness(1.05);
 }
 
-.produto-card:hover .produto-imagem {
-  transform: scale(1.08);
-  filter: brightness(0.9);
-}
-
-.produto-card:hover .produto-overlay {
-  background: linear-gradient(135deg, rgba(244, 185, 70, 0.1) 0%, var(--branco) 100%);
+.produto-imagem-card:hover {
+  box-shadow: 0 16px 40px rgba(244, 185, 70, 0.2);
+  border-color: var(--amarelo);
 }
 
 .produto-card:nth-child(1) { animation-delay: 0s; }
@@ -667,6 +659,9 @@ h1 {
 .produto-card:nth-child(n+4) {
   padding: 28px 22px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .produto-card:nth-child(4) { animation-delay: 0.24s; }
