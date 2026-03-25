@@ -142,7 +142,7 @@ document.querySelectorAll(
   '.produto-card, .dif-card, ' +
   '.sobre-texto, .mvv-card, ' +
   '.contato-card, .mapa-container, ' +
-  '.section-tag'
+  '.section-tag, .faq-item, .depoimento-card'
 ).forEach(el => {
   el.classList.add('reveal');
   revealObserver.observe(el);
