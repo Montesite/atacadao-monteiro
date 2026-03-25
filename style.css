@@ -1750,6 +1750,9 @@ h1 {
   .footer-brand { grid-column: 1 / -1; flex-direction: row; align-items: flex-start; gap: 24px; }
   .contato-grid { grid-template-columns: 1fr; }
   .hero-stat-divider { display: block; }
+  .depoimentos-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .faq-container { max-width: 100%; }
+  .faq-question { font-size: 0.95rem; padding: 18px 20px; }
 }
 
 /* Tablet médio ≤ 900px */
@@ -1760,6 +1763,8 @@ h1 {
   .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .diferenciais-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .depoimentos-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; gap: 20px; }
+  .faq-question { font-size: 0.9rem; padding: 16px 18px; }
 }
 
 /* Tablet 820px – 900px */
@@ -1799,6 +1804,10 @@ h1 {
   .footer-brand { flex-direction: row; align-items: flex-start; gap: 20px; grid-column: auto; }
   .footer-logo { height: 52px; }
   .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.4rem; }
+  .depoimentos-grid { max-width: 420px; gap: 16px; }
+  .faq-question { font-size: 0.88rem; padding: 14px 16px; }
+  .faq-item.active .faq-answer { padding: 0 16px 16px; }
+  .faq-answer p { font-size: 0.88rem; }
 }
 
 /* Celular grande ≤ 600px */
@@ -1813,6 +1822,9 @@ h1 {
   .contato-item { gap: 12px; }
   .contato-item h3 { font-size: 0.7rem; }
   .mapa-container { padding: 20px; }
+  .depoimentos-grid { max-width: 100%; gap: 14px; }
+  .faq-question { font-size: 0.85rem; padding: 14px 16px; gap: 10px; }
+  .faq-question i { font-size: 1rem; }
 }
 
 /* Celular padrão ≤ 480px */
@@ -1820,6 +1832,10 @@ h1 {
   :root { --header-height: 58px; }
   .container { padding: 0 16px; }
   .section { padding: 42px 0; }
+  .depoimentos-grid { gap: 12px; }
+  .faq-question { font-size: 0.82rem; padding: 12px 14px; }
+  .faq-answer p { font-size: 0.82rem; }
+  .faq-item.active .faq-answer { padding: 0 14px 14px; }
   .header-logo { height: 40px; }
   .hero-logo { width: 90px; }
   .hero-stats { padding: 12px 16px; gap: 12px; }
