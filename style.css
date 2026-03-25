@@ -196,7 +196,7 @@ header.scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
 .hero {
   padding-top: calc(var(--header-height) + 80px);
   padding-bottom: 80px;
-  background: linear-gradient(135deg, var(--preto) 0%, #2a2a2a 100%);
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1c3a5c 100%);
   color: var(--branco);
   text-align: center;
   position: relative;
@@ -207,8 +207,10 @@ header.scrolled { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 20% 50%, rgba(244, 185, 70, 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 80% 80%, rgba(28, 58, 92, 0.1) 0%, transparent 50%);
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(244, 185, 70, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 20%, rgba(45, 90, 140, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(244, 185, 70, 0.08) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -450,7 +452,24 @@ h1 {
 
 /* ===== SOBRE SECTION ===== */
 .sobre-section {
-  background: var(--branco);
+  background: linear-gradient(135deg, var(--branco) 0%, #f9fbfd 50%, var(--azul-palido) 100%);
+  position: relative;
+}
+
+.sobre-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(244, 185, 70, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 0% 100%, rgba(28, 58, 92, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sobre-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .sobre-grid {
@@ -553,11 +572,33 @@ h1 {
 
 /* ===== SLOGAN FAIXA ===== */
 .slogan-faixa {
-  background: linear-gradient(135deg, var(--azul) 0%, var(--preto) 100%);
+  background: linear-gradient(135deg, var(--azul) 0%, #1a3d67 50%, var(--preto) 100%);
   color: var(--branco);
   padding: 32px 0;
   overflow: hidden;
   margin: 60px 0;
+  position: relative;
+}
+
+.slogan-faixa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(244, 185, 70, 0.15) 0%, transparent 50%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 185, 70, 0.02) 0px,
+      rgba(244, 185, 70, 0.04) 1px,
+      transparent 2px,
+      transparent 100px
+    );
+  pointer-events: none;
+}
+
+.slogan-inner {
+  position: relative;
+  z-index: 1;
 }
 
 .slogan-inner {
@@ -583,7 +624,7 @@ h1 {
 
 /* ===== PRODUTOS SECTION ===== */
 .produtos-section {
-  background: var(--azul-palido);
+  background: linear-gradient(135deg, var(--azul-palido) 0%, #e8f1fa 50%, rgba(244, 185, 70, 0.05) 100%);
   position: relative;
 }
 
@@ -591,12 +632,17 @@ h1 {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg,
-    rgba(244, 185, 70, 0) 0%,
-    rgba(244, 185, 70, 0.04) 50%,
-    rgba(244, 185, 70, 0) 100%
-  );
-  animation: gradient-shift 6s ease-in-out infinite;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 185, 70, 0.02) 0px,
+      rgba(244, 185, 70, 0.04) 2px,
+      transparent 4px,
+      transparent 200px
+    ),
+    radial-gradient(ellipse at 100% 0%, rgba(244, 185, 70, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(28, 58, 92, 0.06) 0%, transparent 50%);
+  animation: gradient-shift 8s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
 }
@@ -736,7 +782,31 @@ h1 {
 
 /* ===== DIFERENCIAIS SECTION ===== */
 .diferenciais-section {
-  background: var(--branco);
+  background: linear-gradient(135deg, var(--branco) 0%, #fafbfc 50%, #f0f5fa 100%);
+  position: relative;
+}
+
+.diferenciais-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(244, 185, 70, 0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 0% 100%, rgba(28, 58, 92, 0.08) 0%, transparent 50%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(244, 185, 70, 0.01) 0px,
+      rgba(244, 185, 70, 0.02) 2px,
+      transparent 4px,
+      transparent 300px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.diferenciais-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .diferenciais-grid {
@@ -794,7 +864,31 @@ h1 {
 
 /* ===== CONTATO SECTION ===== */
 .contato-section {
-  background: var(--branco);
+  background: linear-gradient(135deg, var(--branco) 0%, #f8fafb 50%, var(--azul-palido) 100%);
+  position: relative;
+}
+
+.contato-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(244, 185, 70, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 0%, rgba(28, 58, 92, 0.08) 0%, transparent 40%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(244, 185, 70, 0.01) 0px,
+      rgba(244, 185, 70, 0.02) 1px,
+      transparent 2px,
+      transparent 50px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contato-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contato-grid {
