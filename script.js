@@ -372,18 +372,7 @@ window.addEventListener('load', () => {
 });
 
 
-// ── 16. PARALLAX DINÂMICO E SCROLL EFFECTS ───────
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-
-  // Parallax nas seções com background
-  document.querySelectorAll('.hero, .sobre-section, .produtos-section, .diferenciais-section, .contato-section').forEach(section => {
-    const offset = scrollY * 0.5;
-    section.style.backgroundPosition = `center ${offset}px`;
-  });
-}, { passive: true });
-
-// ── 17. SCROLL ZOOM EFFECT NOS CARDS ─────────────
+// ── 16. SCROLL ZOOM EFFECT NOS CARDS ─────────────
 const observerZoom = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
