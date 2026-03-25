@@ -795,70 +795,58 @@ h1 {
 
 
 /* ===== BACKGROUNDS DOS PRODUTOS ===== */
-.produto-bg-tubos {
-  background-image: linear-gradient(135deg, rgba(28, 58, 92, 0.75) 0%, rgba(28, 58, 92, 0.75) 100%), url('images/prod-tubos.jpg');
-  background-size: cover;
-  background-position: center;
-  color: var(--branco);
+/* Regra base para todos os cards com background */
+[class*="produto-bg-"] h3,
+[class*="produto-bg-"] p,
+[class*="produto-bg-"] i,
+[class*="produto-bg-"] svg {
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9);
 }
 
-.produto-bg-tubos h3, .produto-bg-tubos p {
-  color: var(--branco);
+/* Garante que o h3 e p dos cards com bg ficam brancos mesmo com regras nth-child */
+.produto-card[class*="produto-bg-"] h3,
+.produto-card[class*="produto-bg-"]:nth-child(n) h3,
+.produto-card[class*="produto-bg-"] p,
+.produto-card[class*="produto-bg-"]:nth-child(n) p {
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+}
+
+.produto-bg-tubos {
+  background-image: linear-gradient(135deg, rgba(28, 58, 92, 0.88) 0%, rgba(28, 58, 92, 0.88) 100%), url('images/prod-tubos.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .produto-bg-argamassa {
-  background-image: linear-gradient(135deg, rgba(26, 26, 26, 0.75) 0%, rgba(26, 26, 26, 0.75) 100%), url('images/prod-argamassa.jpg');
+  background-image: linear-gradient(135deg, rgba(26, 26, 26, 0.88) 0%, rgba(26, 26, 26, 0.88) 100%), url('images/prod-argamassa.jpg');
   background-size: cover;
   background-position: center;
-  color: var(--branco);
-}
-
-.produto-bg-argamassa h3, .produto-bg-argamassa p {
-  color: var(--branco);
 }
 
 .produto-bg-tintas {
-  background-image: linear-gradient(135deg, rgba(28, 58, 92, 0.75) 0%, rgba(28, 58, 92, 0.75) 100%), url('images/prod-tintas.jpg');
+  background-image: linear-gradient(135deg, rgba(28, 58, 92, 0.88) 0%, rgba(28, 58, 92, 0.88) 100%), url('images/prod-tintas.jpg');
   background-size: cover;
   background-position: center;
-  color: var(--branco);
-}
-
-.produto-bg-tintas h3, .produto-bg-tintas p {
-  color: var(--branco);
 }
 
 .produto-bg-ferragens {
-  background-image: linear-gradient(135deg, rgba(26, 26, 26, 0.75) 0%, rgba(26, 26, 26, 0.75) 100%), url('images/prod-ferragens.jpg');
+  background-image: linear-gradient(135deg, rgba(26, 26, 26, 0.88) 0%, rgba(26, 26, 26, 0.88) 100%), url('images/prod-ferragens.jpg');
   background-size: cover;
   background-position: center;
-  color: var(--branco);
-}
-
-.produto-bg-ferragens h3, .produto-bg-ferragens p {
-  color: var(--branco);
 }
 
 .produto-bg-cabos {
-  background-image: linear-gradient(135deg, rgba(28, 58, 92, 0.75) 0%, rgba(28, 58, 92, 0.75) 100%), url('images/prod-cabos.jpg');
+  background-image: linear-gradient(135deg, rgba(28, 58, 92, 0.88) 0%, rgba(28, 58, 92, 0.88) 100%), url('images/prod-cabos.jpg');
   background-size: cover;
   background-position: center;
-  color: var(--branco);
-}
-
-.produto-bg-cabos h3, .produto-bg-cabos p {
-  color: var(--branco);
 }
 
 .produto-bg-ferramentas {
-  background-image: linear-gradient(135deg, rgba(26, 26, 26, 0.75) 0%, rgba(26, 26, 26, 0.75) 100%), url('images/prod-ferramentas.jpg');
+  background-image: linear-gradient(135deg, rgba(26, 26, 26, 0.88) 0%, rgba(26, 26, 26, 0.88) 100%), url('images/prod-ferramentas.jpg');
   background-size: cover;
   background-position: center;
-  color: var(--branco);
-}
-
-.produto-bg-ferramentas h3, .produto-bg-ferramentas p {
-  color: var(--branco);
 }
 
 /* ===== DIFERENCIAIS SECTION ===== */
