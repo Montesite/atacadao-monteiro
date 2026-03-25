@@ -249,3 +249,67 @@ style.textContent = `
   }
 `;
 document.head.appendChild(style);
+
+
+// ── 14. CARROSSEL DE IMAGENS ────────────────────
+const modal = document.getElementById('modalCarrossel');
+const modalClose = document.getElementById('modalClose');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const carrosselImgs = document.querySelectorAll('.carrossel-img');
+const currentImgSpan = document.getElementById('currentImg');
+const totalImgSpan = document.getElementById('totalImg');
+
+let currentImgIndex = 0;
+const totalImgs = carrosselImgs.length;
+
+totalImgSpan.textContent = totalImgs;
+
+// Abrir modal ao clicar nas imagens dos produtos
+document.querySelectorAll('.produto-imagem-full').forEach((img, index) => {
+  img.addEventListener('click', () => {
+    currentImgIndex = index;
+    showImage(currentImgIndex);
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+  img.style.cursor = 'pointer';
+});
+
+function showImage(index) {
+  carrosselImgs.forEach(img => img.classList.remove('active'));
+  carrosselImgs[index].classList.add('active');
+  currentImgSpan.textContent = index + 1;
+}
+
+function nextImage() {
+  currentImgIndex = (currentImgIndex + 1) % totalImgs;
+  showImage(currentImgIndex);
+}
+
+function prevImage() {
+  currentImgIndex = (currentImgIndex - 1 + totalImgs) % totalImgs;
+  showImage(currentImgIndex);
+}
+
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+nextBtn.addEventListener('click', nextImage);
+prevBtn.addEventListener('click', prevImage);
+modalClose.addEventListener('click', closeModal);
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    closeModal();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!modal.classList.contains('active')) return;
+  if (e.key === 'ArrowRight') nextImage();
+  if (e.key === 'ArrowLeft') prevImage();
+  if (e.key === 'Escape') closeModal();
+});
