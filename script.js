@@ -313,3 +313,30 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') prevImage();
   if (e.key === 'Escape') closeModal();
 });
+
+
+// ── 15. ACCORDION FAQ ────────────────────────────
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', function() {
+    const faqItem = this.closest('.faq-item');
+    const isActive = faqItem.classList.contains('active');
+
+    // Fecha todos os outros itens
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    // Abre/fecha o item clicado
+    if (!isActive) {
+      faqItem.classList.add('active');
+    }
+  });
+});
+
+// Abre o primeiro FAQ ao carregar
+window.addEventListener('load', () => {
+  const firstFaq = document.querySelector('.faq-item');
+  if (firstFaq) {
+    firstFaq.classList.add('active');
+  }
+});
