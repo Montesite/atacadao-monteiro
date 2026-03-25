@@ -1,0 +1,276 @@
+'use strict';
+
+/* =============================================
+   ATACADÃO MONTEIRO — script.js
+   ============================================= */
+
+// ── 1. HAMBURGER MENU ───────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+const overlay = document.getElementById('overlay');
+
+function openMenu() {
+  mobileNav.classList.add('open');
+  hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  mobileNav.setAttribute('aria-hidden', 'false');
+  if (overlay) overlay.classList.add('show');
+}
+
+function closeMenu() {
+  mobileNav.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  if (overlay) overlay.classList.remove('show');
+}
+
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.contains('open') ? closeMenu() : openMenu();
+});
+
+document.querySelectorAll('.mobile-nav a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+if (overlay) overlay.addEventListener('click', closeMenu);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+    closeMenu();
+    hamburger.focus();
+  }
+});
+
+
+// ── 2. HEADER SOMBRA NO SCROLL ──────────────────
+const header = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+
+// ── 3. COUNTERS ANIMADOS ─────────────────────────
+const animateCounter = (el) => {
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 1800;
+  const start = performance.now();
+
+  const step = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+
+  requestAnimationFrame(step);
+};
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+
+// ── 4. RIPPLE NOS BOTÕES ─────────────────────────
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', function (e) {
+    const rect = this.getBoundingClientRect();
+    const circle = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+
+    circle.className = 'ripple';
+    circle.style.cssText = `
+      position: absolute;
+      width: ${size}px;
+      height: ${size}px;
+      left: ${e.clientX - rect.left - size / 2}px;
+      top: ${e.clientY - rect.top - size / 2}px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+      pointer-events: none;
+      animation: ripple-animation 0.7s ease-out;
+    `;
+
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(circle);
+    setTimeout(() => circle.remove(), 700);
+  });
+});
+
+
+// ── 5. TILT 3D NOS CARDS ────────────────────
+if (!('ontouchstart' in window)) {
+  document.querySelectorAll('.produto-card, .dif-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+      card.style.transform = `perspective(800px) rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg) translateZ(6px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+
+// ── 6. REVEAL NO SCROLL (IntersectionObserver) ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      setTimeout(() => el.classList.add('visible'), 60);
+      revealObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll(
+  '.produto-card, .dif-card, ' +
+  '.sobre-texto, .mvv-card, ' +
+  '.contato-card, .mapa-container, ' +
+  '.section-tag'
+).forEach(el => {
+  el.classList.add('reveal');
+  revealObserver.observe(el);
+});
+
+
+// ── 7. SMOOTH SCROLL ────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const headerH = document.querySelector('header')?.offsetHeight || 72;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+
+
+// ── 8. CURSOR GLOW EFFECT ──────────────────────
+const cursorGlow = document.createElement('div');
+cursorGlow.style.cssText = `
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(244, 185, 70, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 0 15px rgba(244, 185, 70, 0.4), inset 0 0 15px rgba(244, 185, 70, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+`;
+document.body.appendChild(cursorGlow);
+
+document.addEventListener('mousemove', (e) => {
+  cursorGlow.style.left = (e.clientX - 15) + 'px';
+  cursorGlow.style.top = (e.clientY - 15) + 'px';
+  cursorGlow.style.opacity = '1';
+}, { passive: true });
+
+document.addEventListener('mouseleave', () => {
+  cursorGlow.style.opacity = '0';
+}, { passive: true });
+
+
+// ── 9. EFEITO DE TRANSIÇÃO NOS CARDS ────────────
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, i * 50);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.produto-card, .dif-card').forEach((card) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(10px)';
+  card.style.transition = 'all 0.6s ease-out';
+  cardObserver.observe(card);
+});
+
+
+// ── 10. ANIMAÇÃO DE SEÇÕES ──────────────────────
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('section').forEach(section => {
+  section.style.opacity = '0';
+  section.style.transform = 'translateY(10px)';
+  section.style.transition = 'all 0.8s ease-out';
+  sectionObserver.observe(section);
+});
+
+
+// ── 11. HOVER EFFECTS NOS CARDS DE CONTATO ──────
+document.querySelectorAll('.contato-card, .mapa-container').forEach(card => {
+  card.addEventListener('mouseenter', function () {
+    this.style.transition = 'all 0.4s ease';
+  });
+});
+
+
+// ── 12. EFEITO DE GLOW NOS BOTÕES ────────────────
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('mousemove', function (e) {
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    this.style.setProperty('--mouse-x', x + 'px');
+    this.style.setProperty('--mouse-y', y + 'px');
+  });
+
+  btn.addEventListener('mouseleave', function () {
+    this.style.removeProperty('--mouse-x');
+    this.style.removeProperty('--mouse-y');
+  });
+});
+
+
+// ── 13. ANIMAÇÃO AO CARREGAR A PÁGINA ────────────
+window.addEventListener('load', () => {
+  document.body.style.animation = 'fadeInBody 0.8s ease-out';
+});
+
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes fadeInBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes ripple-animation {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
