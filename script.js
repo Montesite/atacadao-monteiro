@@ -185,22 +185,7 @@ document.querySelectorAll('.produto-card, .dif-card').forEach((card) => {
 });
 
 
-// ── 10. ANIMAÇÃO DE SEÇÕES ──────────────────────
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.05 });
-
-document.querySelectorAll('section').forEach(section => {
-  section.style.opacity = '0';
-  section.style.transform = 'translateY(10px)';
-  section.style.transition = 'all 0.8s ease-out';
-  sectionObserver.observe(section);
-});
+// ── 10. ANIMAÇÃO DE SEÇÕES — removido sectionObserver para evitar seções invisíveis
 
 
 // ── 11. HOVER EFFECTS NOS CARDS DE CONTATO ──────

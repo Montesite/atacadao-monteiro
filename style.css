@@ -411,7 +411,9 @@ h1 {
 }
 
 .section-tag {
-  display: inline-block;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 16px;
   font-family: var(--font-titulo);
   font-size: 0.75rem;
   font-weight: 700;
@@ -419,9 +421,9 @@ h1 {
   letter-spacing: 0.12em;
   color: var(--amarelo);
   background: rgba(244, 185, 70, 0.1);
+  border: 1px solid rgba(244, 185, 70, 0.3);
   padding: 8px 16px;
   border-radius: 20px;
-  margin-bottom: 16px;
 }
 
 .section-header h2 {
@@ -1086,6 +1088,88 @@ h1 {
 .mapa-container iframe {
   border-radius: var(--radius);
   border: 2px solid rgba(244, 185, 70, 0.2);
+}
+
+/* ===== DEPOIMENTOS ===== */
+.depoimentos-section {
+  background: var(--azul);
+  position: relative;
+}
+
+.depoimentos-section .section-header h2,
+.depoimentos-section .section-header p {
+  color: var(--branco);
+}
+
+.depoimentos-section .section-header p {
+  color: rgba(255,255,255,0.7);
+}
+
+.depoimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.depoimento-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(8px);
+}
+
+.depoimento-card:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: var(--amarelo);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.depoimento-img-wrap {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--amarelo);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.depoimento-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.depoimento-estrelas {
+  display: flex;
+  gap: 4px;
+}
+
+.depoimento-estrelas i {
+  color: var(--amarelo);
+  font-size: 0.95rem;
+}
+
+.depoimento-texto {
+  color: rgba(255,255,255,0.88);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .depoimentos-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+}
+
+@media (max-width: 600px) {
+  .depoimento-card { padding: 24px 18px; }
 }
 
 /* ===== FAQ / PERGUNTAS FREQUENTES ===== */
