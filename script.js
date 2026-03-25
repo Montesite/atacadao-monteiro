@@ -247,6 +247,36 @@ style.textContent = `
       opacity: 0;
     }
   }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(244, 185, 70, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(244, 185, 70, 0.6); }
+  }
+
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
 `;
 document.head.appendChild(style);
 
@@ -339,4 +369,33 @@ window.addEventListener('load', () => {
   if (firstFaq) {
     firstFaq.classList.add('active');
   }
+});
+
+
+// ── 16. PARALLAX DINÂMICO E SCROLL EFFECTS ───────
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+
+  // Parallax nas seções com background
+  document.querySelectorAll('.hero, .sobre-section, .produtos-section, .diferenciais-section, .contato-section').forEach(section => {
+    const offset = scrollY * 0.5;
+    section.style.backgroundPosition = `center ${offset}px`;
+  });
+}, { passive: true });
+
+// ── 17. SCROLL ZOOM EFFECT NOS CARDS ─────────────
+const observerZoom = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'scale(1)';
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.produto-card, .dif-card, .mvv-card').forEach(card => {
+  card.style.opacity = '0.8';
+  card.style.transform = 'scale(0.95)';
+  card.style.transition = 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+  observerZoom.observe(card);
 });
