@@ -632,6 +632,12 @@ h1 {
 .slogan-inner i { color: var(--amarelo); }
 
 /* ===== PRODUTOS SECTION ===== */
+.produtos-section .section-header p {
+  color: #0D0D0D;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
 .produtos-section {
   background-image: url('images/bg-produtos.jpg');
   background-size: cover;
