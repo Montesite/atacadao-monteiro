@@ -1628,6 +1628,129 @@ h1 {
   box-shadow: 0 12px 32px rgba(255, 255, 255, 0.3), 0 0 20px rgba(244, 185, 70, 0.2);
 }
 
+/* ===== BOTÃO VITRINE NO HEADER ===== */
+.nav-vitrine-btn {
+  background: var(--amarelo) !important;
+  color: var(--preto) !important;
+  padding: 7px 16px !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  transition: background 0.3s ease, transform 0.2s ease !important;
+}
+.nav-vitrine-btn::after { display: none !important; }
+.nav-vitrine-btn:hover {
+  background: var(--amarelo-escuro) !important;
+  color: var(--preto) !important;
+  transform: translateY(-2px);
+}
+.nav-vitrine-btn i { margin-right: 5px; }
+
+/* ===== LINK VITRINE NO MOBILE NAV ===== */
+.mobile-vitrine-link {
+  color: var(--amarelo) !important;
+  font-weight: 700 !important;
+}
+.mobile-vitrine-link:hover {
+  background: var(--amarelo) !important;
+  color: var(--preto) !important;
+}
+
+/* ===== BOTÃO VITRINE NO HERO ===== */
+.btn-vitrine-hero {
+  background: transparent;
+  color: var(--amarelo);
+  border: 2px solid var(--amarelo);
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+.btn-vitrine-hero:hover {
+  background: var(--amarelo);
+  color: var(--preto);
+  box-shadow: 0 0 24px rgba(244, 185, 70, 0.5);
+}
+
+/* ===== PROMO BANNER VITRINE (seção produtos) ===== */
+.vitrine-promo-banner {
+  margin-top: 48px;
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+  border: 2px solid var(--amarelo);
+  border-radius: var(--radius-lg);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.vitrine-promo-icon {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  background: rgba(244, 185, 70, 0.15);
+  border: 2px solid var(--amarelo);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--amarelo);
+}
+
+.vitrine-promo-texto {
+  flex: 1;
+}
+
+.vitrine-promo-tag {
+  display: inline-block;
+  background: var(--amarelo);
+  color: var(--preto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.vitrine-promo-texto h3 {
+  font-family: var(--font-titulo);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--branco);
+  margin-bottom: 8px;
+}
+
+.vitrine-promo-texto p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.vitrine-promo-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .vitrine-promo-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+    gap: 20px;
+  }
+  .vitrine-promo-texto p { max-width: 100%; }
+  .vitrine-promo-cta { width: 100%; justify-content: center; }
+}
+
 /* Cards com efeito de brilho ao scroll */
 .contato-card {
   transition: all 0.4s ease;
