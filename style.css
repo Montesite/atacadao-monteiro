@@ -385,6 +385,14 @@ h1 {
   margin-top: 8px;
 }
 
+.stat-label-fixed {
+  font-family: var(--font-titulo);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 900;
+  color: var(--amarelo);
+  letter-spacing: 0.04em;
+}
+
 .hero-stat-divider {
   width: 1px;
   height: 40px;
@@ -802,7 +810,82 @@ h1 {
 }
 
 
+/* ===== CARROSSEL DE PRODUTO ===== */
+.produto-carrossel {
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: transparent;
+  min-height: 220px;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.carousel-slide.active { opacity: 1; }
+
+.carousel-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.overlay-azul  { background: linear-gradient(135deg, rgba(28,58,92,0.87), rgba(28,58,92,0.87)); }
+.overlay-dark  { background: linear-gradient(135deg, rgba(26,26,26,0.87), rgba(26,26,26,0.87)); }
+
+.produto-carrossel > .produto-icon,
+.produto-carrossel > h3,
+.produto-carrossel > p {
+  position: relative;
+  z-index: 2;
+}
+
+.produto-carrossel h3,
+.produto-carrossel p,
+.produto-carrossel i,
+.produto-carrossel svg {
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+}
+
+.produto-carrossel h3 {
+  font-family: var(--font-titulo);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.produto-carrossel p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
 /* ===== BACKGROUNDS DOS PRODUTOS ===== */
+/* Layout para todos os cards de ícone (independente de posição no grid) */
+[class*="produto-bg-"] {
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 /* Regra base para todos os cards com background */
 [class*="produto-bg-"] h3,
 [class*="produto-bg-"] p,
@@ -1019,6 +1102,21 @@ h1 {
   letter-spacing: 0.06em;
   color: var(--amarelo);
   margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contato-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: var(--amarelo);
+  color: var(--preto);
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
 
 .contato-item p,

@@ -330,7 +330,20 @@ document.addEventListener('keydown', (e) => {
 });
 
 
-// ── 15. ACCORDION FAQ ────────────────────────────
+// ── 15. CARROSSEL DE BACKGROUND DOS CARDS ────────
+document.querySelectorAll('.produto-carrossel').forEach(card => {
+  const slides = card.querySelectorAll('.carousel-slide');
+  if (slides.length < 2) return;
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 4000);
+});
+
+
+// ── 17. ACCORDION FAQ ────────────────────────────
 document.querySelectorAll('.faq-question').forEach(button => {
   button.addEventListener('click', function() {
     const faqItem = this.closest('.faq-item');

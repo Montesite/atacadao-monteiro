@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine Online | Atacadão Monteiro</title>
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar { display: none; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #1A1A1A;
+    }
+
+    /* ===== HEADER ===== */
+    .vitrine-header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 80px;
+      background: #1A1A1A;
+      border-bottom: 3px solid #F4B946;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 24px;
+    }
+
+    .vitrine-logo-link {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .vitrine-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .vitrine-nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-left: auto;
+    }
+
+    .vitrine-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+
+    .vitrine-nav a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .vitrine-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: #F4B946;
+      transition: width 0.3s ease;
+    }
+
+    .vitrine-nav a:hover { color: #F4B946; }
+    .vitrine-nav a:hover::after { width: 100%; }
+
+    .vitrine-nav a.nav-vitrine-btn {
+      background: #F4B946;
+      color: #1A1A1A;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .vitrine-nav a.nav-vitrine-btn::after { display: none; }
+    .vitrine-nav a.nav-vitrine-btn:hover {
+      background: #D4951A;
+      color: #1A1A1A;
+    }
+
+    /* ===== HAMBURGER ===== */
+    .vitrine-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      margin-left: auto;
+    }
+    .vitrine-hamburger span {
+      width: 24px; height: 2px;
+      background: #F4B946;
+      border-radius: 1px;
+      transition: all 0.3s ease;
+      display: block;
+    }
+    .vitrine-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(10px, 10px); }
+    .vitrine-hamburger.open span:nth-child(2) { opacity: 0; }
+    .vitrine-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(10px, -10px); }
+
+    /* ===== MOBILE NAV ===== */
+    .vitrine-mobile-nav {
+      display: none;
+      position: fixed;
+      top: 80px; left: 0;
+      width: 100%;
+      background: #1A1A1A;
+      z-index: 850;
+      padding: 20px 24px;
+      border-bottom: 2px solid #F4B946;
+    }
+    .vitrine-mobile-nav.open { display: block; }
+    .vitrine-mobile-nav ul { list-style: none; }
+    .vitrine-mobile-nav li + li { border-top: 1px solid rgba(255,255,255,0.08); }
+    .vitrine-mobile-nav a {
+      display: block;
+      padding: 14px 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .vitrine-mobile-nav a:hover { color: #F4B946; }
+    .vitrine-mobile-nav a.nav-vitrine-mobile {
+      color: #F4B946;
+      font-weight: 700;
+    }
+
+    /* ===== IFRAME WRAPPER ===== */
+    #vitrine-wrapper {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      bottom: 63px;
+      overflow: hidden;
+    }
+
+    #vitrine-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ===== BADGE WRAPPER ===== */
+    #vitrine-badge-wrap {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 100%;
+      height: 63px;
+      background: #1A1A1A;
+      z-index: 800;
+      overflow: hidden;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .vitrine-nav { display: none; }
+      .vitrine-hamburger { display: flex; }
+    }
+
+    @media (max-width: 480px) {
+      .vitrine-header { padding: 0 16px; }
+      .vitrine-logo { height: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="vitrine-header">
+    <a href="index.html" class="vitrine-logo-link" aria-label="Atacadão Monteiro — voltar ao início">
+      <img src="images/logo.png" alt="Logo Atacadão Monteiro" class="vitrine-logo">
+    </a>
+
+    <nav class="vitrine-nav" aria-label="Navegação">
+      <ul>
+        <li><a href="index.html#inicio">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#produtos">Produtos</a></li>
+        <li><a href="index.html#diferenciais">Diferenciais</a></li>
+        <li><a href="index.html#depoimentos">Depoimentos</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+        <li><a href="vitrine.html" class="nav-vitrine-btn"><i class="fas fa-store"></i> Vitrine</a></li>
+      </ul>
+    </nav>
+
+    <button class="vitrine-hamburger" id="vitrineHamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <nav class="vitrine-mobile-nav" id="vitrineMobileNav" aria-label="Menu mobile">
+    <ul>
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#produtos">Produtos</a></li>
+      <li><a href="index.html#diferenciais">Diferenciais</a></li>
+      <li><a href="index.html#depoimentos">Depoimentos</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#contato">Contato</a></li>
+      <li><a href="vitrine.html" class="nav-vitrine-mobile"><i class="fas fa-store"></i> Vitrine Online</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== IFRAME VITRINE ===== -->
+  <div id="vitrine-wrapper">
+    <iframe
+      id="vitrine-iframe"
+      src="https://atacadoribeiromonteiro.egestor.com.br/vitrine/"
+      title="Vitrine Online Atacadão Monteiro"
+      allow="payment"
+    ></iframe>
+  </div>
+
+  <!-- ===== BADGE MONTESITE ===== -->
+  <div id="vitrine-badge-wrap">
+    <div id="montesite-footer-badge"></div>
+    <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+  </div>
+
+  <script>
+    // ===== IFRAME RESIZE DINÂMICO =====
+    function resizeIframe() {
+      const headerH = 80;
+      const badgeH  = 63;
+      const h = window.innerHeight - headerH - badgeH;
+      const wrapper = document.getElementById('vitrine-wrapper');
+      wrapper.style.height = h + 'px';
+    }
+    resizeIframe();
+    window.addEventListener('resize', resizeIframe);
+
+    // ===== HAMBURGER MOBILE =====
+    const ham    = document.getElementById('vitrineHamburger');
+    const mNav   = document.getElementById('vitrineMobileNav');
+
+    ham.addEventListener('click', function () {
+      const isOpen = mNav.classList.toggle('open');
+      ham.classList.toggle('open', isOpen);
+      ham.setAttribute('aria-expanded', isOpen);
+    });
+
+    // fecha ao clicar em link
+    mNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        mNav.classList.remove('open');
+        ham.classList.remove('open');
+        ham.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
